@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_instituto_cicles" model="ir.actions.act_window">
+        <field name="name">Ciclos Formativos</field>
+        <field name="res_model">instituto.cicle</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_instituto_modulos" model="ir.actions.act_window">
+        <field name="name">Módulos</field>
+        <field name="res_model">instituto.modulo</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_instituto_alumnos" model="ir.actions.act_window">
+        <field name="name">Alumnos</field>
+        <field name="res_model">instituto.alumne</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_instituto_profesores" model="ir.actions.act_window">
+        <field name="name">Profesores</field>
+        <field name="res_model">instituto.professor</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_instituto_root" name="Gestió Institut" sequence="10"/>
+
+    <menuitem id="menu_cicles" name="Ciclos" parent="menu_instituto_root" action="action_instituto_cicles" sequence="10"/>
+    <menuitem id="menu_modulos" name="Módulos" parent="menu_instituto_root" action="action_instituto_modulos" sequence="20"/>
+    <menuitem id="menu_alumnos" name="Alumnos" parent="menu_instituto_root" action="action_instituto_alumnos" sequence="30"/>
+    <menuitem id="menu_profesores" name="Profesores" parent="menu_instituto_root" action="action_instituto_profesores" sequence="40"/>
+</odoo>

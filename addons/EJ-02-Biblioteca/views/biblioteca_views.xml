@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tarea_tree" model="ir.ui.view">
+        <field name="name">biblioteca.tarea.tree</field>
+        <field name="model">biblioteca.tarea</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="vencida == True">
+                <field name="name"/>
+                <field name="categoria_id"/>
+                <field name="usuari_assignat"/>
+                <field name="data_limit"/>
+                <field name="vencida" invisible="1"/>
+                <field name="realizada"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_biblioteca_tareas" model="ir.actions.act_window">
+        <field name="name">Tareas Biblioteca</field>
+        <field name="res_model">biblioteca.tarea</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_biblioteca_ejemplares" model="ir.actions.act_window">
+        <field name="name">Préstamos de Ejemplares</field>
+        <field name="res_model">biblioteca.ejemplar</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_biblioteca_root" name="Biblioteca Cómics" sequence="10"/>
+    <menuitem id="menu_tareas" name="Tareas" parent="menu_biblioteca_root" action="action_biblioteca_tareas"/>
+    <menuitem id="menu_prestamos" name="Préstamos" parent="menu_biblioteca_root" action="action_biblioteca_ejemplares"/>
+</odoo>

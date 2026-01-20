@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lista_tareas_tree" model="ir.ui.view">
+        <field name="name">lista_tareas.lista.tree</field>
+        <field name="model">lista_tareas.lista</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="tarea"/>
+                <field name="prioridad"/>
+                <field name="fecha_asignada"/>
+                <field name="realizada"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_lista_tareas_kanban" model="ir.ui.view">
+        <field name="name">lista_tareas.lista.kanban</field>
+        <field name="model">lista_tareas.lista</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="estado">
+                <field name="color"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong><field name="tarea"/></strong>
+                                <div>Prioridad: <field name="prioridad"/></div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_lista_tareas_calendar" model="ir.ui.view">
+        <field name="name">lista_tareas.lista.calendar</field>
+        <field name="model">lista_tareas.lista</field>
+        <field name="arch" type="xml">
+            <calendar string="Calendari de Tasques" date_start="fecha_asignada" color="estado">
+                <field name="tarea"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_lista_tareas" model="ir.actions.act_window">
+        <field name="name">Llistat de tasques</field>
+        <field name="res_model">lista_tareas.lista</field>
+        <field name="view_mode">tree,form,kanban,calendar</field>
+    </record>
+
+    <menuitem id="menu_lista_tareas_root" name="Tasques" sequence="10"/>
+    <menuitem id="menu_lista_tareas_main" name="Veure Tasques" parent="menu_lista_tareas_root" action="action_lista_tareas"/>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_instituto_cicle,instituto.cicle,model_instituto_cicle,,1,1,1,1
+access_instituto_modulo,instituto.modulo,model_instituto_modulo,,1,1,1,1
+access_instituto_alumne,instituto.alumne,model_instituto_alumne,,1,1,1,1
+access_instituto_professor,instituto.professor,model_instituto_professor,,1,1,1,1

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_biblioteca_tarea,biblioteca.tarea,model_biblioteca_tarea,,1,1,1,1
+access_biblioteca_categoria,biblioteca.categoria_tarea,model_biblioteca_categoria_tarea,,1,1,1,1
+access_biblioteca_comic,biblioteca.comic,model_biblioteca_comic,,1,1,1,1
+access_biblioteca_socio,biblioteca.socio,model_biblioteca_socio,,1,1,1,1
+access_biblioteca_ejemplar,biblioteca.ejemplar,model_biblioteca_ejemplar,,1,1,1,1
